@@ -2,7 +2,7 @@ import {describe, it} from 'node:test'
 import assert from 'node:assert'
 
 import {sample, full} from './input.ts'
-import {part1, part2, part1b} from './solution.ts'
+import {part1, part1b, part2, part2b} from './solution.ts'
 
 // const IS_DEBUGGING = Boolean(process.env.IS_DEBUGGING) || false
 
@@ -21,7 +21,7 @@ describe('part 1 with PriorityQueue', () => {
   it('sample input', () => {
     assert.deepEqual(part1b(sample), 186276)
   })
-  it.skip('full input', () => {
+  it('full input', () => {
     assert.deepEqual(part1b(full), 145344468)
   })
 })
@@ -32,6 +32,15 @@ describe('part 2', () => {
   })
   it('full input', () => {
     assert.deepEqual(part2(full), 11290448)
+  })
+})
+
+describe('part 2 with MinHeap', () => {
+  it('sample input', () => {
+    assert.deepEqual(part2b(sample), 193050)
+  })
+  it('full input', () => {
+    assert.deepEqual(part2b(full), 11290448)
   })
 })
 

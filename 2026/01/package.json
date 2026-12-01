@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "data-structure-typed": "^2.6.4",
     "ts-priority-queue": "^0.1.1"
   }
 }
