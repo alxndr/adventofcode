@@ -12,4 +12,4 @@
   (extract-and-split "sample.txt"))
 
 (define (full-input)
-  (extract-and-split "input.txt"))
+  (extract-and-split "full.txt"))
