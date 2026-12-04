@@ -71,10 +71,10 @@
                ; TODO iterate only over the #s that are in row-remainder, not everything
               (for/sum {[x-offset (range 1 (+one (vector-length row-remainder)))]}
                 (if (eq? #\# (matrix-xy m (+ x x-offset) (+ y y-offset)))
-                       (if (and (eq? #\# (matrix-xy m (- (+ x x-offset) y-offset) (+ (+ y y-offset) x-offset)))
-                                (eq? #\# (matrix-xy m (- x y-offset) (+ y x-offset) )))
-                           1
-                           0)
+                    (if (and (eq? #\# (matrix-xy m (- (+ x x-offset) y-offset) (+ (+ y y-offset) x-offset)))
+                             (eq? #\# (matrix-xy m (- x y-offset) (+ y x-offset) )))
+                        1
+                        0)
                     0))))
           0))))
 
