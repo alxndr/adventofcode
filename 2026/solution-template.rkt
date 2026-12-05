@@ -4,11 +4,12 @@
          rackunit
          rackunit/text-ui)
 
-(define (extract-and-split input) 'TODO)
 (define (sample-input) #<<EOF
 EOF
 )
 (define (full-input) (string-trim (file->string "input.txt")))
+
+(define (extract-and-split input) 'TODO)
 
 (define (solve-part1 input)
   'foo)
