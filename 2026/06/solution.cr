@@ -1,41 +1,52 @@
+alias Graph = Hash(Int32, Set(Int32))
+
 class LightsManual
-  getter graph : Hash(Int32, Set(Int32))
+  @graph : Graph
 
   def initialize(input : String)
     @graph = parse(input)
   end
 
   private def parse(input : String)
-    input.lines.reject!(&.empty?).map { |line|
+    input.lines.reject!(&.blank?).map { |line|
       node_start, node_ends = line.split("-", 2)
-      {node_start.strip, node_ends.split(",")}
-    }.reduce(Hash(Int32, Set(Int32)).new { |h, k| h[k] = Set(Int32).new }) do |hash, elem|
-      node_start, node_ends = elem
+      {node_start.to_i, node_ends.split(",").map(&.to_i)}
+    }.reduce(Graph.new { |graph, key| graph[key] = Set(Int32).new }) do |graph, (node_start, node_ends)|
       node_ends.each do |node|
-        hash[node_start.to_i].add(node.to_i)
-        hash[node.to_i].add(node_start.to_i)
+        graph[node_start].add(node)
+        graph[node].add(node_start)
       end
-      hash
+      graph
     end
   end
 
-  def middle_light : Hash(Int32, Set(Int32)) | Int32
-    peel_outer_layers(@graph.clone)
+  def middle_light : Int32
+    peel_outer_layers!(@graph.clone)
   end
 
-  def peel_outer_layers(h : Hash(Int32, Set(Int32))) : Hash(Int32, Set(Int32)) | Int32
-    if h.size == 1
-      h.first_key
+  private def peel_outer_layers!(graph : Graph) : Int32
+    if graph.empty?
+      raise ArgumentError.new("can't peel_outer_layers of an empty graph")
+    end
+    if graph.size == 1
+      graph.first_key
     else
-      outer_layer = h.select { |_, v| v.size < 4 }
-      outer_layer.each do |k, v|
-        # remove the link from each neighbor before removing a node
-        v.each do |neighbor|
-          h[neighbor].delete(k)
+      outer_layer = graph.select { |_, neighbors| neighbors.size < 4 }
+      outer_layer.each do |node, neighbors|
+        neighbors.each do |neighbor|
+          graph[neighbor].delete(node)
         end
-        h.delete(k)
+        graph.delete(node)
       end
-      peel_outer_layers(h)
+      peel_outer_layers!(graph)
+    end
+  end
+
+  def neighbors_of(id : Int32) : Set(Int32)
+    if @graph.has_key?(id)
+      @graph[id]
+    else
+      raise ArgumentError.new("don't have a record of id: #{id}")
     end
   end
 end

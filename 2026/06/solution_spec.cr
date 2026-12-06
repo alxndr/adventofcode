@@ -35,24 +35,17 @@ SAMPLE_INPUT_2 = %|
   24-15,22
   25-24,23
 |
-#  4--9--2-16-17
-#  |  |  |  |  |
-#  1--6--5-18-19
-#  |  |  |  |  |
-#  3--8--7-20-21
-# 10-12-14-22-23
-# 11-13-15-24-25
 FULL_INPUT   = File.read("#{__DIR__}/input.txt").strip
 
 describe LightsManual do
   it "parses input" do
-    lm = LightsManual.new("1-2,3\n3-2")
-    lm.graph[1].should contain(2)
-    lm.graph[1].should contain(3)
-    lm.graph[2].should contain(1)
-    lm.graph[2].should contain(3)
-    lm.graph[3].should contain(1)
-    lm.graph[3].should contain(2)
+    manual = LightsManual.new("1-2,3\n3-2")
+    manual.neighbors_of(1).should contain(2)
+    manual.neighbors_of(1).should contain(3)
+    manual.neighbors_of(2).should contain(1)
+    manual.neighbors_of(2).should contain(3)
+    manual.neighbors_of(3).should contain(1)
+    manual.neighbors_of(3).should contain(2)
   end
 end
 
