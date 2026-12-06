@@ -3,11 +3,11 @@ require "big"
 alias Button = Append | Multiply | Divide | Replace | Octal | Backspace
 
 class FancyMicrowave
-  # numerical buttons are single digits only
+  # numerical buttons are single digits only (this is salient for the implementation of Append)
 
   getter buttons : Set(Button)
 
-  def initialize(input : String)
+  def initialize(input : String, @max_num_digits : Int32 = 4)
     @buttons = parse(input)
   end
 
@@ -25,26 +25,24 @@ class FancyMicrowave
     end.to_set
   end
 
-  def reachable(button_presses : Int32) : Set(BigInt)
+  def reachable(button_presses : Int32? = nil) : Set(BigInt)
     reachable_values = Set{BigInt.zero}
     current_values = Set{BigInt.zero}
-    button_presses.times do
+    buttons_pressed = 0
+    until current_values.empty? || (button_presses && buttons_pressed >= button_presses)
       new_values = Set(BigInt).new
       current_values.each do |value|
         @buttons.each do |button|
           result = button.apply(value)
-          if reachable_values.add?(result) # pruning the search space…
+          if result.to_s.size <= @max_num_digits && reachable_values.add?(result) # pruning the search space…
             new_values.add(result)
           end
         end
       end
       current_values = new_values
+      buttons_pressed += 1
     end
     reachable_values
-  end
-
-  def sum(button_presses : Int32 = 3) : BigInt
-    reachable(button_presses).sum(BigInt.zero)
   end
 end
 
@@ -61,10 +59,13 @@ record Multiply, factor : Int32 do
 end
 
 record Divide, divisor : Int32 do
-  def apply(value : BigInt) : BigInt
-    if divisor == 0
-      raise "Can't divide by zero!"
+  def initialize(@divisor : Int32)
+    if @divisor == 0
+      raise ArgumentError.new("Can't divide by zero!")
     end
+  end
+
+  def apply(value : BigInt) : BigInt
     value // divisor # N.B. // not /
   end
 end

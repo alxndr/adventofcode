@@ -48,12 +48,41 @@ describe FancyMicrowave do
       FancyMicrowave.new(SAMPLE_INPUT).reachable(5).size.should be > 78
       FancyMicrowave.new(SAMPLE_INPUT).reachable(6).size.should be > 99
     end
+
+    describe "without a specific number of button-pushes" do
+      it "defaults to returning values up to 4 digits long" do
+        FancyMicrowave.new("[*2]").reachable.should eq(bi_set(0))
+        FancyMicrowave.new("[9] [*1]").reachable.should eq(bi_set(0, 9, 99, 999, 9999))
+      end
+    end
   end
 
-  describe "#sum" do
-    it "calculates the correct answer for part 1" do
-      FancyMicrowave.new(SAMPLE_INPUT).sum.should eq(4268)
-      FancyMicrowave.new(FULL_INPUT).sum.should eq(21037)
+  describe "infinite button-mashing gotchas" do
+    describe "[oct] while at the max digits" do
+      it "doesn't overflow" do
+        FancyMicrowave.new("[9] [oct]", max_num_digits: 2).reachable.should eq(bi_set(0, 9, 11, 13, 15, 17, 21, 25, 31, 37, 45, 55, 67, 99))
+      end
+    end
+
+    describe "backspace cycle" do
+      it "doesn't cause an infinite loop" do
+        FancyMicrowave.new("[1] [bksp]", max_num_digits: 3).reachable.should eq(bi_set(0, 1, 11, 111))
+      end
+    end
+  end
+
+  describe "part 1: specific number of keypresses" do
+    it "is the sum of all reachable values" do
+      FancyMicrowave.new(SAMPLE_INPUT).reachable(3).sum(BigInt.zero).should eq(4268)
+      FancyMicrowave.new(FULL_INPUT).reachable(3).sum(BigInt.zero).should eq(21037)
+    end
+  end
+
+  describe "part 2: infinite keypresses" do
+    it "is the sum of all reachable values" do
+      FancyMicrowave.new("[9]").reachable.should eq(bi_set(0, 9, 99, 999, 9999))
+      FancyMicrowave.new(SAMPLE_INPUT).reachable.sum(BigInt.zero).should eq(35332647)
+      FancyMicrowave.new(FULL_INPUT).reachable.sum(BigInt.zero).should eq(40146633)
     end
   end
 end
