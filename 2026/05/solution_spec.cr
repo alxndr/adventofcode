@@ -2,7 +2,7 @@ require "spec"
 require "./solution"
 
 SAMPLE_INPUT = "[9] [*9] [/2] [1->9] [oct] [bksp]"
-FULL_INPUT = File.read("#{__DIR__}/input.txt").strip
+FULL_INPUT   = File.read("#{__DIR__}/input.txt").strip
 
 def bi_set(*values : Int32) : Set(BigInt)
   values.map(&.to_big_i).to_set
